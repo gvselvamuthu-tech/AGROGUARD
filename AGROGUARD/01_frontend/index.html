@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGROGUARD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form class="glass login-card" id="loginForm">
+    <div class="brand big"><span class="logo">🛡️</span> AGRO<b>GUARD</b></div>
+    <p class="muted">Smart farm protection &amp; monitoring</p>
+    <label>Email<input id="lEmail" type="email" required autocomplete="username"></label>
+    <label>Password<input id="lPass" type="password" required autocomplete="current-password"></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p id="lErr" class="err"></p>
+  </form>
+</div>
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <div><div class="crumb">AGROGUARD / <span id="crumb"></span></div><h1 id="title"></h1></div>
+      <div class="top-right">
+        <span class="pill warn hidden" id="demoBadge">Demo data</span>
+        <button class="btn ghost" id="searchBtn">Search <kbd>Ctrl K</kbd></button>
+        <a class="icon-btn bell" href="#/alerts" aria-label="Alerts">🔔<span id="bellCount" class="badge hidden">0</span></a>
+        <div class="avatar" title="Farm Admin">FA</div>
+      </div>
+    </header>
+    <div id="offline" class="banner danger hidden">⚠ ESP32 controller is offline – showing last known data.</div>
+    <main id="view"></main>
+  </div>
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+<div id="toasts"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/sample-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
